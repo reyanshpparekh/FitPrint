@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About and safety: PrintAble</title>
+  <meta name="description" content="What PrintAble is and isn't, how AI and your profile are used, privacy, known limitations and credits.">
+  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('printable-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="wordmark" href="index.html">Print<span class="wordmark__able">Able</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul class="nav">
+          <li><a href="design.html">Design</a></li>
+          <li><a href="library.html">Library</a></li>
+          <li><a href="helper.html">AI helper</a></li>
+          <li><a href="guides.html">Guides</a></li>
+          <li><a href="about.html" aria-current="page">About &amp; safety</a></li>
+        </ul>
+      </nav>
+      <a class="header-link" href="settings.html">Settings</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-head">
+      <div class="container">
+        <h1>About and safety</h1>
+        <p class="lede">PrintAble makes custom assistive tools accessible to anyone, so people who struggle with everyday tasks can get a device built for their hands, not a generic one off a shelf.</p>
+      </div>
+    </div>
+
+    <div class="longform">
+      <div class="container">
+        <div class="longform__body prose">
+          <div class="callout">
+            <p><strong>Not a medical device.</strong> Consult an occupational therapist for specific needs.</p>
+          </div>
+
+          <h2 id="scope">What PrintAble is</h2>
+          <p>PrintAble is a focused generator for five tools: a key turner, a utensil handle, a pen grip, a jar and bottle opener, and a universal adaptive grip. You describe a difficulty or choose a tool, enter your measurements, and download a file to 3D print.</p>
+          <p>It isn't a general CAD tool or a medical device, and it doesn't replace an occupational therapist.</p>
+
+          <h2 id="ai">How AI is used</h2>
+          <p>Describing a difficulty in your own words will use AI to suggest which tool fits and to read the measurements you mention. Every suggestion will be checked by the same rules as a manual design before anything is generated. This feature isn't connected yet.</p>
+          <p>If you save a profile in <a href="settings.html">Settings</a> and allow it, the AI will also read your background, such as your conditions, grip strength and the hand you use most, so its suggestion fits you better. The profile is used to suggest a tool and sizes, not to give medical advice.</p>
+          <p>The <a href="helper.html">AI helper</a> is a chat that helps you find a tool, or combine tools that work together. It suggests tools and settings, not medical advice. It isn't connected yet.</p>
+          <p>You can always choose a tool yourself instead. That path doesn't use AI.</p>
+          <p>PrintAble's code, including the 3D tool templates, is being written with help from Claude Code, an AI coding assistant.</p>
+
+          <h2 id="privacy">Your profile and privacy</h2>
+          <p>Your profile is saved only in this browser, on this device. PrintAble doesn't keep it on a server. When the AI reads it, it's sent along with your description to Anthropic, the company that runs the AI. You can stop sharing it, or delete it, at any time in <a href="settings.html">Settings</a>.</p>
+          <p>The "Suggest sizes from my profile" button doesn't use AI. It sends only your grip strength, hand and checkbox answers to PrintAble's design engine, which applies fixed rules (for example, a thicker grip for a weaker grip) and shows the reason for every change. Nothing is stored.</p>
+          <p>Every text box has a Voice button that uses your browser's built-in speech recognition. In some browsers, such as Chrome and Edge, your voice is sent to the browser maker's servers (Google or Microsoft) to be turned into text. PrintAble never receives or keeps the recording. Browsers without speech recognition, such as Firefox, don't show the button.</p>
+
+          <h2 id="limitations">Known limitations</h2>
+          <ul class="credits">
+            <li>Preset sizes are starting points and haven't been checked against real objects.</li>
+            <li>Default sizes come from published research where it exists, such as handle-size studies in people with rheumatoid arthritis, but much of that research used healthy adults.</li>
+            <li>No printed tool has been fit-tested, strength-tested or reviewed by an occupational therapist.</li>
+            <li>The checks look at wall thickness, fit clearance and build-plate size. They can't predict how strong a print will be.</li>
+            <li>Fit and strength depend on your printer, material and settings.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="site-footer__safety"><strong>Not a medical device.</strong> Consult an occupational therapist for specific needs.</p>
+      <nav class="footer-nav" aria-label="Footer">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="design.html">Design</a></li>
+          <li><a href="library.html">Library</a></li>
+          <li><a href="helper.html">AI helper</a></li>
+          <li><a href="guides.html">Guides</a></li>
+          <li><a href="about.html" aria-current="page">About &amp; safety</a></li>
+          <li><a href="settings.html">Settings</a></li>
+        </ul>
+      </nav>
+      <p class="site-footer__credit" id="credits">Credits: text is set in Atkinson Hyperlegible, a typeface designed by the Braille Institute for readers with low vision (SIL Open Font License 1.1). The 3D preview uses Three.js (MIT License). Tools are modeled with build123d (Apache License 2.0) on the Open CASCADE geometry kernel (LGPL 2.1). The server uses FastAPI, Pydantic (both MIT License) and Uvicorn (BSD License).</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

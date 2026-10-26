@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PrintAble: assistive tools sized to your hands</title>
+  <meta name="description" content="PrintAble turns a description of a daily struggle into a custom, 3D-printable assistive tool sized to the person who needs it.">
+  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('printable-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="wordmark" href="index.html">Print<span class="wordmark__able">Able</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul class="nav">
+          <li><a href="design.html">Design</a></li>
+          <li><a href="library.html">Library</a></li>
+          <li><a href="helper.html">AI helper</a></li>
+          <li><a href="guides.html">Guides</a></li>
+          <li><a href="about.html">About &amp; safety</a></li>
+        </ul>
+      </nav>
+      <a class="header-link" href="settings.html">Settings</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <h1 id="hero-title">Built for your hands, not a shelf</h1>
+          <p class="lede">PrintAble turns a description of a daily struggle into a custom, 3D-printable assistive tool sized to the person who needs it.</p>
+          <div class="actions">
+            <a class="btn" href="design.html">Design my tool</a>
+            <a class="btn btn--secondary" href="library.html">Browse the library</a>
+          </div>
+          <p>New to measuring or printing? <a href="guides.html">Read the guides</a>.</p>
+        </div>
+
+        <figure class="hero__plate">
+          <div class="plate">
+            <span class="plate__dim plate__dim--x">200 mm</span>
+            <span class="plate__dim plate__dim--y">200 mm</span>
+            <div class="plate__bed">
+              <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+                <defs>
+                  <pattern id="home-grid-minor" width="10" height="10" patternUnits="userSpaceOnUse"><path class="plate-grid__minor" d="M10 0H0V10"/></pattern>
+                  <pattern id="home-grid-major" width="50" height="50" patternUnits="userSpaceOnUse"><path class="plate-grid__major" d="M50 0H0V50"/></pattern>
+                </defs>
+                <rect width="200" height="200" fill="url(#home-grid-minor)"/>
+                <rect width="200" height="200" fill="url(#home-grid-major)"/>
+                <circle class="plate-grid__origin" cx="100" cy="100" r="2"/>
+              </svg>
+            </div>
+          </div>
+          <figcaption class="plate-caption">Every design is checked against a 200 mm build plate before you can download it.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section--surface" aria-labelledby="tools-title">
+      <div class="container">
+        <div class="section__head">
+          <h2 id="tools-title">Five tools, each sized to you</h2>
+          <p>Each one solves a specific everyday problem. Find the one that matches yours.</p>
+        </div>
+        <ol class="tool-index">
+          <li class="tool-index__item">
+            <h3 class="tool-index__name">Key turner</h3>
+            <dl class="tool-facts">
+              <div><dt>The problem</dt><dd>Turning a key takes a strong pinch and twist, which is hard with arthritis, a weak grip or a tremor.</dd></div>
+              <div><dt>How it helps</dt><dd>It holds your key in a longer lever, so you turn it with your whole hand and less force.</dd></div>
+              <div><dt>You can adjust</dt><dd>Key head width and thickness, lever length and how snugly it fits.</dd></div>
+            </dl>
+            <a class="tool-index__link" href="design.html?device=key_turner">Design a key turner</a>
+          </li>
+          <li class="tool-index__item">
+            <h3 class="tool-index__name">Utensil handle</h3>
+            <dl class="tool-facts">
+              <div><dt>The problem</dt><dd>Thin fork and spoon handles are hard to hold with a weak grip or stiff fingers.</dd></div>
+              <div><dt>How it helps</dt><dd>A thicker, rounded grip slips over the handle, so you hold it without squeezing as hard.</dd></div>
+              <div><dt>You can adjust</dt><dd>Utensil width and thickness, grip size, length and how snugly it fits.</dd></div>
+            </dl>
+            <a class="tool-index__link" href="design.html?device=utensil_handle">Design a utensil handle</a>
+          </li>
+          <li class="tool-index__item">
+            <h3 class="tool-index__name">Pen grip</h3>
+            <dl class="tool-facts">
+              <div><dt>The problem</dt><dd>A thin pen or pencil can be painful or tiring to hold for long.</dd></div>
+              <div><dt>How it helps</dt><dd>A wider grip slides over the pen, so it's easier to hold.</dd></div>
+              <div><dt>You can adjust</dt><dd>Pen diameter, grip size, length and how snugly it fits.</dd></div>
+            </dl>
+            <a class="tool-index__link" href="design.html?device=pen_grip">Design a pen grip</a>
+          </li>
+          <li class="tool-index__item">
+            <h3 class="tool-index__name">Jar and bottle opener</h3>
+            <dl class="tool-facts">
+              <div><dt>The problem</dt><dd>Twisting jar lids and bottle caps is hard with arthritis, a weak grip or limited hand mobility.</dd></div>
+              <div><dt>How it helps</dt><dd>A larger gripping surface or lever helps you turn lids with less difficulty.</dd></div>
+              <div><dt>You can adjust</dt><dd>Lid or cap diameter, grip size, handle length and left- or right-handed use.</dd></div>
+            </dl>
+            <a class="tool-index__link" href="design.html?device=jar_opener">Design an opener</a>
+          </li>
+          <li class="tool-index__item">
+            <h3 class="tool-index__name">Universal adaptive grip</h3>
+            <dl class="tool-facts">
+              <div><dt>The problem</dt><dd>Thin things like toothbrushes, pens, paintbrushes and utensils are hard to hold with limited finger mobility, grip strength or coordination.</dd></div>
+              <div><dt>How it helps</dt><dd>A handle attachment makes them thicker and easier to hold.</dd></div>
+              <div><dt>You can adjust</dt><dd>Tool diameter, handle thickness, grip length, ergonomic shape and attachment orientation.</dd></div>
+            </dl>
+            <a class="tool-index__link" href="design.html?device=universal_grip">Design a grip</a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section__head">
+          <h2 id="how-title">From a sentence to a print file</h2>
+        </div>
+        <ol class="steps">
+          <li class="steps__item">
+            <h3>Describe</h3>
+            <p>Tell us what's hard, or pick a tool yourself.</p>
+          </li>
+          <li class="steps__item">
+            <h3>Measure</h3>
+            <p>Enter a few sizes in millimeters or inches.</p>
+          </li>
+          <li class="steps__item">
+            <h3>Preview and check</h3>
+            <p>Turn the model around and read its checks.</p>
+          </li>
+          <li class="steps__item">
+            <h3>Print</h3>
+            <p>Download the file and print it at home, school or a library.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--surface" aria-labelledby="checks-title">
+      <div class="container split">
+        <div class="section__head">
+          <h2 id="checks-title">Nothing downloads until it passes</h2>
+          <p>Every design runs through fit and printability checks. Each result has a mark and a word, never color alone.</p>
+        </div>
+        <dl class="legend">
+          <div class="legend__row">
+            <dt><span class="mark mark--passed" aria-hidden="true">&#x2713;</span><span class="legend__word">Passed</span></dt>
+            <dd>The design meets this check.</dd>
+          </div>
+          <div class="legend__row">
+            <dt><span class="mark mark--adjusted" aria-hidden="true">&#x2699;&#xFE0E;</span><span class="legend__word">Adjusted</span></dt>
+            <dd>A value was changed. We show what changed and why.</dd>
+          </div>
+          <div class="legend__row">
+            <dt><span class="mark mark--attention" aria-hidden="true">&#x26A0;&#xFE0E;</span><span class="legend__word">Needs attention</span></dt>
+            <dd>Look at this before you print.</dd>
+          </div>
+          <div class="legend__row">
+            <dt><span class="mark mark--failed" aria-hidden="true">&#x2715;</span><span class="legend__word">Failed</span></dt>
+            <dd>Fix this first. The file won't download until you do.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="scope" aria-labelledby="scope-title">
+      <div class="container">
+        <div class="scope__inner">
+          <h2 id="scope-title">A starting point, not a prescription</h2>
+          <p>PrintAble isn't a medical device and doesn't replace an occupational therapist. Fit and strength depend on your printer and material, so check each print before you rely on it.</p>
+          <p><a href="about.html">Read about safety and scope</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="site-footer__safety"><strong>Not a medical device.</strong> Consult an occupational therapist for specific needs.</p>
+      <nav class="footer-nav" aria-label="Footer">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="design.html">Design</a></li>
+          <li><a href="library.html">Library</a></li>
+          <li><a href="helper.html">AI helper</a></li>
+          <li><a href="guides.html">Guides</a></li>
+          <li><a href="about.html">About &amp; safety</a></li>
+          <li><a href="settings.html">Settings</a></li>
+        </ul>
+      </nav>
+      <p class="site-footer__credit">Text is set in Atkinson Hyperlegible, a typeface from the Braille Institute.</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

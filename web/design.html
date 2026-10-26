@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design your tool: PrintAble</title>
+  <meta name="description" content="Describe a daily difficulty or choose one of five tools, enter your measurements, preview the model and download a print file.">
+  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('printable-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">{"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="wordmark" href="index.html">Print<span class="wordmark__able">Able</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul class="nav">
+          <li><a href="design.html" aria-current="page">Design</a></li>
+          <li><a href="library.html">Library</a></li>
+          <li><a href="helper.html">AI helper</a></li>
+          <li><a href="guides.html">Guides</a></li>
+          <li><a href="about.html">About &amp; safety</a></li>
+        </ul>
+      </nav>
+      <a class="header-link" href="settings.html">Settings</a>
+    </div>
+  </header>
+
+  <main id="main" class="wizard" data-wizard>
+    <div class="container">
+      <div class="wizard__head">
+        <h1>Design your tool</h1>
+        <ol class="progress" aria-label="Progress">
+          <li class="progress__item" data-progress-step aria-current="step"><span class="progress__num">1</span> <span class="progress__label">Describe</span><span class="visually-hidden" data-progress-done></span></li>
+          <li class="progress__item" data-progress-step><span class="progress__num">2</span> <span class="progress__label">Measure</span><span class="visually-hidden" data-progress-done></span></li>
+          <li class="progress__item" data-progress-step><span class="progress__num">3</span> <span class="progress__label">Preview</span><span class="visually-hidden" data-progress-done></span></li>
+          <li class="progress__item" data-progress-step><span class="progress__num">4</span> <span class="progress__label">Download</span><span class="visually-hidden" data-progress-done></span></li>
+        </ol>
+        <p class="visually-hidden" id="wizard-status" aria-live="polite"></p>
+      </div>
+
+      <!-- Step 1: describe a difficulty, or choose a device manually -->
+      <section class="wizard-step" id="step-describe" data-step aria-labelledby="describe-title">
+        <h2 class="wizard-step__title" id="describe-title" tabindex="-1">What's hard right now?</h2>
+        <form class="stack" id="describe-form" novalidate>
+          <div class="field">
+            <label class="field__label" for="description">Describe the difficulty</label>
+            <p class="field__help" id="description-help">Describe what's hard, and we'll design a tool for it.</p>
+            <textarea class="textarea" id="description" name="description" aria-describedby="description-help" placeholder="For example: turning my front door key hurts my fingers."></textarea>
+          </div>
+
+          <p class="divider">or</p>
+
+          <fieldset class="choice">
+            <legend>Choose a tool yourself</legend>
+            <div class="choice__list">
+              <div class="choice__item">
+                <input type="radio" name="device" id="device-key_turner" value="key_turner" data-name="key turner">
+                <label for="device-key_turner"><span class="choice__name">Key turner</span><span class="choice__desc">A longer lever for turning a key.</span></label>
+              </div>
+              <div class="choice__item">
+                <input type="radio" name="device" id="device-utensil_handle" value="utensil_handle" data-name="utensil handle">
+                <label for="device-utensil_handle"><span class="choice__name">Utensil handle</span><span class="choice__desc">A thicker grip for a fork or spoon.</span></label>
+              </div>
+              <div class="choice__item">
+                <input type="radio" name="device" id="device-pen_grip" value="pen_grip" data-name="pen grip">
+                <label for="device-pen_grip"><span class="choice__name">Pen grip</span><span class="choice__desc">A wider grip for a pen or pencil.</span></label>
+              </div>
+              <div class="choice__item">
+                <input type="radio" name="device" id="device-jar_opener" value="jar_opener" data-name="jar and bottle opener">
+                <label for="device-jar_opener"><span class="choice__name">Jar and bottle opener</span><span class="choice__desc">A bigger grip or lever for jar lids and bottle caps.</span></label>
+              </div>
+              <div class="choice__item">
+                <input type="radio" name="device" id="device-universal_grip" value="universal_grip" data-name="universal adaptive grip">
+                <label for="device-universal_grip"><span class="choice__name">Universal adaptive grip</span><span class="choice__desc">A thicker handle for toothbrushes, pens, paintbrushes and utensils.</span></label>
+              </div>
+            </div>
+          </fieldset>
+
+          <p class="muted">Describing a difficulty uses AI to suggest a tool. Choosing one yourself doesn't use AI.</p>
+
+          <p class="profile-note" id="profile-note" data-profile-note>Save your background in <a href="settings.html#profile">Settings</a> and the AI can use it to tailor your tool.</p>
+
+          <div class="form-error" id="describe-error" role="alert"></div>
+
+          <div class="wizard-step__nav">
+            <button class="btn" type="submit">Continue</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Step 2: measurements. Fields are generated from GET /api/devices (cad/specs.py). -->
+      <section class="wizard-step" id="step-measure" data-step aria-labelledby="measure-title">
+        <h2 class="wizard-step__title" id="measure-title" tabindex="-1">Enter your measurements</h2>
+        <p>Sizing your <strong data-device-name>tool</strong>. Each field says what to measure. <a href="guides.html#measure">How to measure</a></p>
+        <noscript><p class="notice">The design form needs JavaScript, which is turned off in this browser.</p></noscript>
+
+        <fieldset class="choice" data-units>
+          <legend>Units</legend>
+          <div class="choice__list choice__list--row">
+            <div class="choice__item">
+              <input type="radio" name="units" id="units-mm" value="mm" checked>
+              <label for="units-mm"><span class="choice__name">Millimeters (mm)</span></label>
+            </div>
+            <div class="choice__item">
+              <input type="radio" name="units" id="units-in" value="in">
+              <label for="units-in"><span class="choice__name">Inches (in)</span></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="suggest" data-suggest-box hidden>
+          <p>Your saved profile can suggest comfortable sizes, like a thicker grip. Measurements of your object stay as you entered them.</p>
+          <button class="btn btn--secondary" type="button" data-suggest-apply>Suggest sizes from my profile</button>
+          <div class="suggest__result" data-suggest-result aria-live="polite"></div>
+        </div>
+
+        <div class="params" id="measure-fields">
+          <p class="notice" role="status">Loading the measurements&hellip;</p>
+        </div>
+
+        <div class="form-error" id="measure-error" role="alert"></div>
+
+        <div class="wizard-step__nav">
+          <button class="btn btn--secondary" type="button" data-wizard-back>Back</button>
+          <button class="btn" type="button" data-wizard-generate>Make my design</button>
+        </div>
+      </section>
+
+      <!-- Step 3: preview and adjust. viewer.js (Three.js) draws the model on the build plate. -->
+      <section class="wizard-step wizard-step--wide" id="step-preview" data-step aria-labelledby="preview-title">
+        <h2 class="wizard-step__title" id="preview-title" tabindex="-1">Preview and adjust</h2>
+        <p class="preview__status" id="preview-status" role="status"></p>
+        <div class="preview">
+          <figure class="viewer" aria-labelledby="viewer-caption">
+            <div class="viewer__stage" id="viewer-stage">
+              <div class="viewer__placeholder" data-viewer-placeholder>
+                <div class="plate">
+                  <span class="plate__dim plate__dim--x">200 mm</span>
+                  <span class="plate__dim plate__dim--y">200 mm</span>
+                  <div class="plate__bed">
+                    <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+                      <defs>
+                        <pattern id="viewer-grid-minor" width="10" height="10" patternUnits="userSpaceOnUse"><path class="plate-grid__minor" d="M10 0H0V10"/></pattern>
+                        <pattern id="viewer-grid-major" width="50" height="50" patternUnits="userSpaceOnUse"><path class="plate-grid__major" d="M50 0H0V50"/></pattern>
+                      </defs>
+                      <rect width="200" height="200" fill="url(#viewer-grid-minor)"/>
+                      <rect width="200" height="200" fill="url(#viewer-grid-major)"/>
+                      <circle class="plate-grid__origin" cx="100" cy="100" r="2"/>
+                    </svg>
+                    <div class="plate__empty"><p data-viewer-message>Your tool appears here once it's generated.</p></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="viewer__controls" role="group" aria-label="View controls">
+              <button class="chip" type="button" data-view="left">Turn left</button>
+              <button class="chip" type="button" data-view="right">Turn right</button>
+              <button class="chip" type="button" data-view="in">Zoom in</button>
+              <button class="chip" type="button" data-view="out">Zoom out</button>
+              <button class="chip" type="button" data-view="reset">Reset view</button>
+            </div>
+            <figcaption class="plate-caption" id="viewer-caption">200 mm build plate with a 10 mm grid. Drag to turn the model, and scroll or pinch to zoom. <span data-size-line></span></figcaption>
+          </figure>
+
+          <div class="preview__side">
+            <section class="panel" aria-labelledby="adjust-title">
+              <h3 class="panel__title" id="adjust-title">Adjust</h3>
+              <div class="panel__body">
+                <p class="muted">Change any size and the preview updates.</p>
+                <div class="params params--compact" id="adjust-fields"></div>
+              </div>
+            </section>
+
+            <section class="panel" aria-labelledby="inspect-title">
+              <h3 class="panel__title" id="inspect-title">Inspection checks</h3>
+              <div class="panel__body" id="checks" aria-live="polite">
+                <p class="muted">No checks yet. They run on every generated design, and every result comes from the design engine.</p>
+              </div>
+            </section>
+
+            <section class="panel download" aria-labelledby="file-title">
+              <h3 class="panel__title" id="file-title">Print file</h3>
+              <button class="btn" type="button" data-download aria-disabled="true" aria-describedby="download-reason">Download print file</button>
+              <p class="muted" id="download-reason" data-download-reason>Download unlocks once your tool is generated and passes every blocking check.</p>
+            </section>
+          </div>
+        </div>
+        <div class="wizard-step__nav">
+          <button class="btn btn--secondary" type="button" data-wizard-back>Back</button>
+          <button class="btn btn--secondary" type="button" data-wizard-next>Continue</button>
+        </div>
+      </section>
+
+      <!-- Step 4: download and print guidance -->
+      <section class="wizard-step" id="step-download" data-step aria-labelledby="download-title">
+        <h2 class="wizard-step__title" id="download-title" tabindex="-1">Download and print</h2>
+        <p>Your print file is an STL. Open it in a slicer, the program that prepares files for your printer.</p>
+        <dl class="summary" id="design-summary" aria-label="Your sizes"></dl>
+        <div class="download">
+          <button class="btn" type="button" data-download aria-disabled="true" aria-describedby="download-reason-final">Download print file</button>
+          <p class="muted" id="download-reason-final" data-download-reason>Available once your tool is generated and passes every blocking check.</p>
+        </div>
+        <h3>Before you print</h3>
+        <ul class="checklist">
+          <li>Read <a href="guides.html#print">how to print</a>. Its settings are starting points that depend on your printer and material.</li>
+          <li>Check the printed tool for sharp edges and a secure fit before regular use.</li>
+        </ul>
+        <div class="callout">
+          <p><strong>Not a medical device.</strong> Consult an occupational therapist for specific needs.</p>
+        </div>
+        <div class="wizard-step__nav">
+          <button class="btn btn--secondary" type="button" data-wizard-back>Back</button>
+          <a class="btn btn--secondary" href="design.html">Start a new design</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="site-footer__safety"><strong>Not a medical device.</strong> Consult an occupational therapist for specific needs.</p>
+      <nav class="footer-nav" aria-label="Footer">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="design.html" aria-current="page">Design</a></li>
+          <li><a href="library.html">Library</a></li>
+          <li><a href="helper.html">AI helper</a></li>
+          <li><a href="guides.html">Guides</a></li>
+          <li><a href="about.html">About &amp; safety</a></li>
+          <li><a href="settings.html">Settings</a></li>
+        </ul>
+      </nav>
+      <p class="site-footer__credit">Text is set in Atkinson Hyperlegible, a typeface from the Braille Institute.</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI helper: PrintAble</title>
+  <meta name="description" content="Chat with PrintAble's AI helper to find the right tool, or combine tools, for a daily difficulty.">
+  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('printable-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="wordmark" href="index.html">Print<span class="wordmark__able">Able</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul class="nav">
+          <li><a href="design.html">Design</a></li>
+          <li><a href="library.html">Library</a></li>
+          <li><a href="helper.html" aria-current="page">AI helper</a></li>
+          <li><a href="guides.html">Guides</a></li>
+          <li><a href="about.html">About &amp; safety</a></li>
+        </ul>
+      </nav>
+      <a class="header-link" href="settings.html">Settings</a>
+    </div>
+  </header>
+
+  <main id="main" class="helper" data-helper>
+    <div class="container">
+      <div class="helper__column">
+        <div class="helper__head">
+          <h1>AI helper</h1>
+          <p class="lede">Tell it what's hard, and it helps you find the right tool, or combine tools that work together.</p>
+        </div>
+
+        <div class="notice" role="status">
+          <p><strong>The AI helper isn't connected yet.</strong></p>
+          <p>You can type or speak a message to try the layout. Until it's connected, it will point you to the tools instead of answering.</p>
+        </div>
+
+        <p class="profile-note" data-profile-note>Save your background in <a href="settings.html#profile">Settings</a> and the AI helper can use it to tailor its suggestions.</p>
+
+        <ol class="chat" id="chat" aria-label="Conversation" aria-live="polite">
+          <li class="chat__msg chat__msg--helper">
+            <p class="chat__who">Helper</p>
+            <p>Hi. Tell me about a task that's hard for you, like opening jars, holding a toothbrush or turning a key. I'll suggest a tool, or a few that work together, and help you set it up.</p>
+          </li>
+        </ol>
+
+        <div class="chat__suggest">
+          <p class="chat__suggest-title" id="suggest-title">Try asking</p>
+          <ul class="chat__suggest-list" aria-labelledby="suggest-title">
+            <li><button class="chip" type="button" data-suggest>Which tool helps me open jars?</button></li>
+            <li><button class="chip" type="button" data-suggest>Holding my toothbrush hurts.</button></li>
+            <li><button class="chip" type="button" data-suggest>Can I use two tools together?</button></li>
+          </ul>
+        </div>
+
+        <!-- Messages go to POST /api/chat with the allowed profile once the AI is connected (build steps 6 and 7). -->
+        <form class="chat__form stack" id="chat-form" novalidate>
+          <div class="field">
+            <label class="field__label" for="chat-input">Your message</label>
+            <p class="field__help" id="chat-input-help">Press Enter to send, or Shift and Enter for a new line.</p>
+            <textarea class="textarea" id="chat-input" name="message" aria-describedby="chat-input-help" placeholder="For example: I have arthritis and can't open bottles."></textarea>
+          </div>
+          <div class="form-error" id="chat-error" role="alert"></div>
+          <div class="actions">
+            <button class="btn" type="submit">Send</button>
+          </div>
+        </form>
+
+        <p class="muted">The helper suggests tools and settings. It doesn't give medical advice. For specific needs, talk to an occupational therapist.</p>
+      </div>
+    </div>
+
+    <!-- Reply shown while the AI isn't connected: points to the five tools -->
+    <template id="helper-offline-reply">
+      <li class="chat__msg chat__msg--helper">
+        <p class="chat__who">Helper</p>
+        <p>I'm not connected yet, so I can't answer that. You can pick a tool yourself:</p>
+        <ul class="chat__tools">
+          <li><a href="design.html?device=key_turner">Key turner</a></li>
+          <li><a href="design.html?device=utensil_handle">Utensil handle</a></li>
+          <li><a href="design.html?device=pen_grip">Pen grip</a></li>
+          <li><a href="design.html?device=jar_opener">Jar and bottle opener</a></li>
+          <li><a href="design.html?device=universal_grip">Universal adaptive grip</a></li>
+        </ul>
+      </li>
+    </template>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="site-footer__safety"><strong>Not a medical device.</strong> Consult an occupational therapist for specific needs.</p>
+      <nav class="footer-nav" aria-label="Footer">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="design.html">Design</a></li>
+          <li><a href="library.html">Library</a></li>
+          <li><a href="helper.html" aria-current="page">AI helper</a></li>
+          <li><a href="guides.html">Guides</a></li>
+          <li><a href="about.html">About &amp; safety</a></li>
+          <li><a href="settings.html">Settings</a></li>
+        </ul>
+      </nav>
+      <p class="site-footer__credit">Text is set in Atkinson Hyperlegible, a typeface from the Braille Institute.</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

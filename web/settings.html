@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings: PrintAble</title>
+  <meta name="description" content="Choose light or dark mode, and save your background so PrintAble can tailor tools to you.">
+  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('printable-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="wordmark" href="index.html">Print<span class="wordmark__able">Able</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul class="nav">
+          <li><a href="design.html">Design</a></li>
+          <li><a href="library.html">Library</a></li>
+          <li><a href="helper.html">AI helper</a></li>
+          <li><a href="guides.html">Guides</a></li>
+          <li><a href="about.html">About &amp; safety</a></li>
+        </ul>
+      </nav>
+      <a class="header-link" href="settings.html" aria-current="page">Settings</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-head">
+      <div class="container">
+        <h1>Settings</h1>
+        <p class="lede">Choose how PrintAble looks, and tell it about yourself so your tools fit better.</p>
+      </div>
+    </div>
+
+    <div class="longform">
+      <div class="container">
+        <div class="settings">
+          <!-- Appearance -->
+          <section class="settings__section" id="appearance" aria-labelledby="appearance-title">
+            <h2 id="appearance-title">Appearance</h2>
+            <fieldset class="choice" data-theme-choice>
+              <legend>Color mode</legend>
+              <div class="choice__list choice__list--row">
+                <div class="choice__item">
+                  <input type="radio" name="theme" id="theme-system" value="system" checked>
+                  <label for="theme-system"><span class="choice__name">Match my device</span></label>
+                </div>
+                <div class="choice__item">
+                  <input type="radio" name="theme" id="theme-light" value="light">
+                  <label for="theme-light"><span class="choice__name">Light</span></label>
+                </div>
+                <div class="choice__item">
+                  <input type="radio" name="theme" id="theme-dark" value="dark">
+                  <label for="theme-dark"><span class="choice__name">Dark</span></label>
+                </div>
+              </div>
+            </fieldset>
+          </section>
+
+          <!-- Profile: kept in this browser only (localStorage), never sent to PrintAble's server for storage -->
+          <section class="settings__section" id="profile" aria-labelledby="profile-title">
+            <h2 id="profile-title">Your profile</h2>
+            <p>Your background helps the AI suggest the right tool and sizes. Every question is optional, so only share what you're comfortable with.</p>
+
+            <div class="callout">
+              <p><strong>Where this is kept.</strong> Your profile is saved only in this browser, on this device. PrintAble doesn't keep it on a server. When the AI reads it, it's sent with your description to Anthropic, the company that runs the AI.</p>
+              <p><strong>Size suggestions.</strong> When you press "Suggest sizes from my profile" while designing, only your grip strength, hand and checkbox answers are sent to PrintAble's own design engine to work out sizes. They aren't stored, and your written answers never leave this browser for this.</p>
+              <p><strong>Voice typing.</strong> The Voice buttons use your browser's speech recognition. In some browsers, such as Chrome and Edge, what you say is sent to the browser maker's servers to be turned into text. If you'd rather not, type instead.</p>
+              <p>This isn't a medical record, and PrintAble doesn't give medical advice.</p>
+            </div>
+
+            <noscript><p class="notice">Saving a profile needs JavaScript, which is turned off in this browser.</p></noscript>
+
+            <form class="stack" id="profile-form" novalidate>
+              <div class="field">
+                <label class="field__label" for="profile-conditions">Conditions that affect your hands or movement</label>
+                <p class="field__help" id="profile-conditions-help">For example: rheumatoid arthritis, a stroke affecting the left side, essential tremor.</p>
+                <textarea class="textarea" id="profile-conditions" name="conditions" aria-describedby="profile-conditions-help"></textarea>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="profile-history">Medical history</label>
+                <p class="field__help" id="profile-history-help">Surgeries, injuries or treatments that change how you grip or move.</p>
+                <textarea class="textarea" id="profile-history" name="history" aria-describedby="profile-history-help"></textarea>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="profile-difficulties">Everyday tasks that are hard</label>
+                <p class="field__help" id="profile-difficulties-help">For example: opening jars, turning keys, holding a toothbrush.</p>
+                <textarea class="textarea" id="profile-difficulties" name="difficulties" aria-describedby="profile-difficulties-help"></textarea>
+              </div>
+
+              <fieldset class="choice">
+                <legend>Which hand do you use most?</legend>
+                <div class="choice__list choice__list--row">
+                  <div class="choice__item">
+                    <input type="radio" name="hand" id="hand-right" value="right">
+                    <label for="hand-right"><span class="choice__name">Right</span></label>
+                  </div>
+                  <div class="choice__item">
+                    <input type="radio" name="hand" id="hand-left" value="left">
+                    <label for="hand-left"><span class="choice__name">Left</span></label>
+                  </div>
+                  <div class="choice__item">
+                    <input type="radio" name="hand" id="hand-both" value="both">
+                    <label for="hand-both"><span class="choice__name">Both</span></label>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="choice">
+                <legend>How strong is your grip?</legend>
+                <div class="choice__list">
+                  <div class="choice__item">
+                    <input type="radio" name="grip" id="grip-strong" value="strong">
+                    <label for="grip-strong"><span class="choice__name">Strong</span></label>
+                  </div>
+                  <div class="choice__item">
+                    <input type="radio" name="grip" id="grip-reduced" value="reduced">
+                    <label for="grip-reduced"><span class="choice__name">Somewhat reduced</span></label>
+                  </div>
+                  <div class="choice__item">
+                    <input type="radio" name="grip" id="grip-limited" value="very_limited">
+                    <label for="grip-limited"><span class="choice__name">Very limited</span></label>
+                  </div>
+                  <div class="choice__item">
+                    <input type="radio" name="grip" id="grip-unsure" value="not_sure">
+                    <label for="grip-unsure"><span class="choice__name">Not sure</span></label>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="choice">
+                <legend>What affects how you hold things?</legend>
+                <p class="field__help">Choose any that apply.</p>
+                <div class="choice__list">
+                  <div class="choice__item">
+                    <input type="checkbox" name="challenges" id="ch-pain" value="pain">
+                    <label for="ch-pain"><span class="choice__name">Pain when gripping</span></label>
+                  </div>
+                  <div class="choice__item">
+                    <input type="checkbox" name="challenges" id="ch-stiff" value="stiff_joints">
+                    <label for="ch-stiff"><span class="choice__name">Stiff or swollen joints</span></label>
+                  </div>
+                  <div class="choice__item">
+                    <input type="checkbox" name="challenges" id="ch-bending" value="limited_bending">
+                    <label for="ch-bending"><span class="choice__name">Limited finger bending</span></label>
+                  </div>
+                  <div class="choice__item">
+                    <input type="checkbox" name="challenges" id="ch-tremor" value="tremor">
+                    <label for="ch-tremor"><span class="choice__name">Tremor or shaking</span></label>
+                  </div>
+                  <div class="choice__item">
+                    <input type="checkbox" name="challenges" id="ch-feeling" value="reduced_feeling">
+                    <label for="ch-feeling"><span class="choice__name">Reduced feeling in fingers</span></label>
+                  </div>
+                  <div class="choice__item">
+                    <input type="checkbox" name="challenges" id="ch-one-hand" value="one_hand">
+                    <label for="ch-one-hand"><span class="choice__name">Using one hand only</span></label>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div class="field">
+                <label class="field__label" for="profile-notes">Anything else</label>
+                <p class="field__help" id="profile-notes-help">Anything that affects how you hold or use everyday things.</p>
+                <textarea class="textarea" id="profile-notes" name="notes" aria-describedby="profile-notes-help"></textarea>
+              </div>
+
+              <div class="choice__item">
+                <input type="checkbox" name="useForDesign" id="profile-use" value="yes" checked>
+                <label for="profile-use"><span class="choice__name">Let the AI read my profile</span><span class="choice__desc">When you describe a difficulty or chat with the AI helper, your profile is sent along so its suggestions fit you better.</span></label>
+              </div>
+
+              <p class="form-status" id="profile-status" role="status"></p>
+
+              <div class="actions">
+                <button class="btn" type="submit">Save profile</button>
+                <button class="btn btn--secondary" type="button" data-profile-delete>Delete profile</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="site-footer__safety"><strong>Not a medical device.</strong> Consult an occupational therapist for specific needs.</p>
+      <nav class="footer-nav" aria-label="Footer">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="design.html">Design</a></li>
+          <li><a href="library.html">Library</a></li>
+          <li><a href="helper.html">AI helper</a></li>
+          <li><a href="guides.html">Guides</a></li>
+          <li><a href="about.html">About &amp; safety</a></li>
+          <li><a href="settings.html" aria-current="page">Settings</a></li>
+        </ul>
+      </nav>
+      <p class="site-footer__credit">Text is set in Atkinson Hyperlegible, a typeface from the Braille Institute.</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

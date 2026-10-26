@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preset library: PrintAble</title>
+  <meta name="description" content="Ready-made starting designs for each PrintAble tool. Download one or customize it to your measurements.">
+  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('printable-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">{"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="wordmark" href="index.html">Print<span class="wordmark__able">Able</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul class="nav">
+          <li><a href="design.html">Design</a></li>
+          <li><a href="library.html" aria-current="page">Library</a></li>
+          <li><a href="helper.html">AI helper</a></li>
+          <li><a href="guides.html">Guides</a></li>
+          <li><a href="about.html">About &amp; safety</a></li>
+        </ul>
+      </nav>
+      <a class="header-link" href="settings.html">Settings</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-head">
+      <div class="container">
+        <h1>Ready-made tools</h1>
+        <p class="lede">Start from a preset, then download it as it is or customize it to your measurements. Two for each tool.</p>
+      </div>
+    </div>
+
+    <section class="library" aria-label="Presets">
+      <div class="container">
+        <div class="callout">
+          <p><strong>Preset sizes are starting points.</strong> They haven't been checked against real objects yet, so measure yours before you print.</p>
+        </div>
+        <!-- Presets come from GET /api/library and run through the same engine as the design wizard. -->
+        <div class="preset-grid" id="preset-grid" data-library>
+          <p class="notice" role="status">Loading presets&hellip;</p>
+        </div>
+        <noscript><p class="notice">The library needs JavaScript. You can still <a href="design.html">design a tool</a>.</p></noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="site-footer__safety"><strong>Not a medical device.</strong> Consult an occupational therapist for specific needs.</p>
+      <nav class="footer-nav" aria-label="Footer">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="design.html">Design</a></li>
+          <li><a href="library.html" aria-current="page">Library</a></li>
+          <li><a href="helper.html">AI helper</a></li>
+          <li><a href="guides.html">Guides</a></li>
+          <li><a href="about.html">About &amp; safety</a></li>
+          <li><a href="settings.html">Settings</a></li>
+        </ul>
+      </nav>
+      <p class="site-footer__credit">Text is set in Atkinson Hyperlegible, a typeface from the Braille Institute.</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
